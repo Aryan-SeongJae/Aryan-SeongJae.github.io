@@ -1,7 +1,895 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Jain - Data Analyst & Developer</title>
+    <style>
+        :root {
+            --primary-color: #f0f0f0;
+            --secondary-color: #121212;
+            --accent-color: #4a4a4a;
+            --gradient-start: #121212;
+            --gradient-end: #272727;
+            --highlight: #686868;
+            --text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .gradient-section {
+            position: relative;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            min-height: 100vh;
+            transition: background 0.5s ease-in-out;
+            padding: 4rem 2rem;
+            overflow: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            transition: all 0.5s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            text-shadow: var(--text-shadow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-shadow: var(--text-shadow);
+        }
+
+        .hero h2 {
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            text-shadow: var(--text-shadow);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .project-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .project-content p {
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .experience-timeline {
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .experience-timeline:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: var(--primary-color);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 2rem;
+            margin: 2rem 0;
+            width: 45%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: auto;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 15px;
+            height: 15px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .timeline-item:nth-child(odd):before {
+            left: -7.5%;
+        }
+
+        .timeline-item:nth-child(even):before {
+            right: -7.5%;
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--highlight);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-place {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+        }
+
+        .photo-gallery {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        .edu-cert-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .edu-cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .edu-cert-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .edu-cert-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-cert-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .edu-cert-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-container {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+
+        .contact-form {
+            flex: 2;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .experience-timeline:before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 90%;
+                margin-left: auto !important;
+            }
+
+            .timeline-item:nth-child(odd):before,
+            .timeline-item:nth-child(even):before {
+                left: -20px;
+            }
+
+            .contact-form-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .logo {
+                margin-bottom: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
+<header>
+    <div class="nav-container">
+        <div class="logo">ARYAN JAIN</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#photography">Photography</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</header>
+
+<section id="home" class="gradient-section">
+    <div class="container hero">
+        <h1>ARYAN JAIN</h1>
+        <h2>Data Analyst & Developer | UBC Science Student</h2>
+        <p>Passionate about transforming data into insights and creating impactful solutions</p>
+        <div class="cta-buttons">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="/api/placeholder/500/500" alt="Aryan Jain">
+            </div>
+            <div class="about-text">
+                <p>Hello! I'm Aryan Jain, a Combined Major in Sciences student at the University of British Columbia, focusing on Statistics, Physics, and Earth & Environmental Sciences.</p>
+                <p>As a data enthusiast, I'm driven by the power of data to solve complex problems and drive decision-making. My experience as a Data Analytics Intern at Inspira Enterprise has equipped me with practical skills in data standardization, ETL processes, and analytics.</p>
+                <p>Beyond academics, I'm the Vice President at Cyber Port Foundation, where I lead initiatives to spread awareness about cyber crimes and mental health. I'm also passionate about photography, capturing moments that tell compelling stories.</p>
+                <p>I believe in the intersection of data science and social impact, and I'm constantly seeking opportunities to apply my analytical skills to real-world challenges.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <ul class="skill-list">
+                    <li class="skill-badge">Python</li>
+                    <li class="skill-badge">R</li>
+                    <li class="skill-badge">Java</li>
+                    <li class="skill-badge">SQL</li>
+                    <li class="skill-badge">VBA</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Data Analysis Tools</h3>
+                <ul class="skill-list">
+                    <li class="skill-badge">Tableau</li>
+                    <li class="skill-badge">Power BI</li>
+                    <li class="skill-badge">SAS</li>
+                    <li class="skill-badge">Excel (Advanced)</li>
+                    <li class="skill-badge">Jupyter Notebook</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Database & Version Control</h3>
+                <ul class="skill-list">
+                    <li class="skill-badge">MongoDB</li>
+                    <li class="skill-badge">SQL</li>
+                    <li class="skill-badge">Git</li>
+                    <li class="skill-badge">ETL Pipelines</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Soft Skills</h3>
+                <ul class="skill-list">
+                    <li class="skill-badge">Technical Documentation</li>
+                    <li class="skill-badge">Stakeholder Communication</li>
+                    <li class="skill-badge">Critical Thinking</li>
+                    <li class="skill-badge">Time Management</li>
+                    <li class="skill-badge">Project Leadership</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="/api/placeholder/600/400" alt="Peak Mountain Resort Project">
+                </div>
+                <div class="project-content">
+                    <h3>Peak Mountain Resort: Data-Driven Safety & Financial Strategy</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Tableau</span>
+                        <span class="project-tag">Excel</span>
+                        <span class="project-tag">Data Analysis</span>
+                    </div>
+                    <p>Led a data-driven strategy to improve safety, reduce financial losses, and optimize operations at Peak Mountain Resort. Created interactive Tableau dashboards and performed analysis in Python to track KPIs and propose solutions that increased revenue by 44%.</p>
+                    <div class="project-links">
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="/api/placeholder/600/400" alt="Healthcare Quality Project">
+                </div>
+                <div class="project-content">
+                    <h3>California's Healthcare Quality Change Between Presidencies</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">SQL</span>
+                        <span class="project-tag">Jupyter Notebook</span>
+                        <span class="project-tag">Data Visualization</span>
+                    </div>
+                    <p>Analyzed hospital readmission rates in California between 2016 and 2020, focusing on the impact of political shifts. Created visualizations to compare readmission rates and voting trends across two presidencies.</p>
+                    <div class="project-links">
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="/api/placeholder/600/400" alt="Data Analytics Portfolio">
+                </div>
+                <div class="project-content">
+                    <h3>Data Analytics Portfolio</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">R</span>
+                        <span class="project-tag">Tableau</span>
+                        <span class="project-tag">SQL</span>
+                    </div>
+                    <p>A collection of data analysis projects showcasing skills in data cleaning, visualization, statistical analysis, and machine learning. Includes projects on predictive modeling, time series analysis, and exploratory data analysis.</p>
+                    <div class="project-links">
+                        <a href="#" class="btn">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">June 2024 - August 2024</div>
+                <h3 class="timeline-title">Data Analyst Intern</h3>
+                <div class="timeline-place">Inspira Enterprise, New Delhi, India</div>
+                <ul class="timeline-desc">
+                    <li>Contributed to the National Pension System Trust project, streamlining data workflows and ensuring 98% data accuracy</li>
+                    <li>Designed and implemented ETL pipelines to integrate diverse data sources</li>
+                    <li>Created and maintained a comprehensive Data Dictionary</li>
+                    <li>Utilized advanced Microsoft Excel including VBA and Macros</li>
+                    <li>Gained hands-on experience with SAS architecture</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2021 - Present</div>
+                <h3 class="timeline-title">Vice President</h3>
+                <div class="timeline-place">Cyber Port Foundation</div>
+                <ul class="timeline-desc">
+                    <li>Spearheading initiatives aimed at spreading awareness about cyber crimes and mental health</li>
+                    <li>Coordinating events and outreach programs</li>
+                    <li>Managing administrative tasks and operations</li>
+                    <li>Leading a team of volunteers and collaborating with local organizations</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2020 - 2022</div>
+                <h3 class="timeline-title">Director of Vocational Services</h3>
+                <div class="timeline-place">Interact Club of Amity International School</div>
+                <ul class="timeline-desc">
+                    <li>Coordinated vocational services and educational outreach programs</li>
+                    <li>Organized events focusing on social issues and volunteer work</li>
+                    <li>Worked with the Rotary Club to facilitate community engagement projects</li>
+                    <li>Contributed to the club's strategic goals and initiatives</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="education" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="edu-cert-container">
+            <div class="edu-cert-card">
+                <h3>University of British Columbia</h3>
+                <h4>Bachelor of Science in Combined Major in Sciences</h4>
+                <p>Focus: Statistics, Physics, Earth and Environmental Sciences</p>
+                <p>2022 - 2027 (Expected)</p>
+            </div>
+            <div class="edu-cert-card">
+                <h3>Data Visualization: TATA Group</h3>
+                <p>February 2025</p>
+                <p>Skills: Framing Business Scenarios, Choosing Visuals, Creating Effective Visuals using Tableau, Communicating Insights</p>
+            </div>
+            <div class="edu-cert-card">
+                <h3>Data Analysis using Microsoft Excel</h3>
+                <p>February 2025</p>
+                <p>Skills: Advanced Functions (IF, VLOOKUP), Pivot Tables, Data Analysis</p>
+            </div>
+            <div class="edu-cert-card">
+                <h3>Google Data Analytics Professional Certificate</h3>
+                <p>Course 1: Foundations: Data, Data, Everywhere</p>
+                <p>March 2025</p>
+                <p>Skills: Business Analytics, SQL, Spreadsheets, Data Cleansing, Data Visualization</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="photography" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">Photography</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Capturing moments, telling stories, and exploring perspectives through my lens</p>
+        <div class="photo-gallery">
+            <div class="photo-item">
+                <img src="/api/placeholder/600/600" alt="Nature Photography">
+                <div class="photo-caption">Nature's Harmony - Vancouver, BC</div>
+            </div>
+            <div class="photo-item">
+                <img src="/api/placeholder/600/600" alt="Urban Photography">
+                <div class="photo-caption">Urban Perspectives - Downtown Vancouver</div>
+            </div>
+            <div class="photo-item">
+                <img src="/api/placeholder/600/600" alt="Portrait Photography">
+                <div class="photo-caption">Faces of</div>
+            </div>
+        </div>
+    </div>
+</section>
 </body>
 </html>
