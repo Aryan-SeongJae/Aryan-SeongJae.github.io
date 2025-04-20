@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -538,25 +539,37 @@
             justify-content: center;
             gap: 1.5rem;
             margin-bottom: 1.5rem;
+            margin-top: 2rem;
         }
 
         .social-link {
-            width: 40px;
-            height: 40px;
+            width: 45px;
+            height: 45px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             transition: all 0.3s ease;
-            color: var(--primary-color);
             text-decoration: none;
         }
 
         .social-link:hover {
             background: var(--primary-color);
+        }
+
+        .social-link i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .social-link:hover i {
             color: var(--secondary-color);
-            transform: translateY(-5px);
+        }
+
+        .contact-info-icon i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
         }
 
         .back-to-top {
@@ -643,6 +656,7 @@
             }
         }
     </style>
+    <script src="https://kit.fontawesome.com/d25b39db21.js" crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
@@ -657,6 +671,8 @@
             <li><a href="#education">Education</a></li>
             <li><a href="#photography">Photography</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="skills-visualization.html">Tech Skills</a></li>
+
         </ul>
     </div>
 </header>
@@ -891,5 +907,103 @@
         </div>
     </div>
 </section>
+
+<section id="contact" class="gradient-section">
+    <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-form-container">
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>aryan.jain@example.com</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+1 (XXX) XXX-XXXX</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Vancouver, BC, Canada</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/your-profile" class="social-link" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/your-username" class="social-link" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://twitter.com/your-handle" class="social-link" aria-label="Twitter">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2024 Aryan Jain. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<a href="#home" class="back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<script>
+    // Back to top button
+    const backToTopButton = document.querySelector('.back-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTopButton.classList.add('active');
+        } else {
+            backToTopButton.classList.remove('active');
+        }
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
 </body>
 </html>
