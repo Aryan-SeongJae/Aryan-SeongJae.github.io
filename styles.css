@@ -291,6 +291,63 @@ nav.scrolled {
     margin-bottom: 20px;
 }
 
+/* Statistics Section */
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-box:hover {
+    transform: translateY(-10px);
+    background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 229, 255, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: var(--gradient-1);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-shift 5s ease infinite;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: var(--gradient-1);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-shift 5s ease infinite;
+}
+
+.stat-title {
+    font-size: 1.1rem;
+    color: var(--gray-text);
+    font-weight: 500;
+}
+
 /* Skills Section */
 .skills-container {
     display: grid;
@@ -318,6 +375,7 @@ nav.scrolled {
     text-align: center;
     transition: var(--transition);
     border: 1px solid rgba(255, 255, 255, 0.05);
+    text-wrap: auto;
 }
 
 .skill-item:hover {
@@ -738,6 +796,16 @@ footer {
         margin: 0 auto;
     }
 
+    .stats-container {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .stat-box {
+        min-width: 180px;
+        max-width: 250px;
+    }
+
     .contact-content {
         grid-template-columns: 1fr;
     }
@@ -812,6 +880,20 @@ footer {
     }
 
     .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .stat-box {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .stat-number {
         font-size: 2.5rem;
     }
 }

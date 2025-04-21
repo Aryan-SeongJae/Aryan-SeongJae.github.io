@@ -92,3 +92,62 @@ const yearSpan = document.querySelector('.current-year');
 if (yearSpan) {
     yearSpan.textContent = new Date().getFullYear();
 }
+
+// Statistics counter animation
+function animateCounter(element, target) {
+    const duration = 2000; // Animation duration in milliseconds
+    const frameDuration = 1000 / 60; // 60fps
+    const totalFrames = Math.round(duration / frameDuration);
+    let frame = 0;
+
+    const counter = setInterval(() => {
+        frame++;
+        const progress = frame / totalFrames;
+        const currentCount = Math.round(progress * target);
+
+        if (frame === totalFrames) {
+            clearInterval(counter);
+            element.textContent = target;
+        } else {
+            element.textContent = currentCount;
+        }
+    }, frameDuration);
+}
+
+// Initialize statistics counters when section is in view
+const statsSection = document.getElementById('statistics');
+const repoCount = document.getElementById('repo-count');
+const projectCount = document.getElementById('project-count');
+const internshipCount = document.getElementById('internship-count');
+
+let statsAnimated = false;
+
+function checkStats() {
+    if (statsSection && !statsAnimated) {
+        const sectionTop = statsSection.getBoundingClientRect().top;
+        const triggerBottom = window.innerHeight * 0.8;
+
+        if (sectionTop < triggerBottom) {
+            // Get the target values from the HTML
+            const repoTarget = parseInt(repoCount.textContent);
+            const projectTarget = parseInt(projectCount.textContent);
+            const internshipTarget = parseInt(internshipCount.textContent);
+
+            // Reset to zero before animation
+            repoCount.textContent = '0';
+            projectCount.textContent = '0';
+            internshipCount.textContent = '0';
+
+            // Start animations
+            animateCounter(repoCount, repoTarget);
+            animateCounter(projectCount, projectTarget);
+            animateCounter(internshipCount, internshipTarget);
+
+            statsAnimated = true;
+        }
+    }
+}
+
+// Check stats on page load and scroll
+window.addEventListener('load', checkStats);
+window.addEventListener('scroll', checkStats);
