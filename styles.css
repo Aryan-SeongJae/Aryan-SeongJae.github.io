@@ -986,6 +986,10 @@ footer {
     .section-title {
         font-size: 2rem;
     }
+
+    .photography-title-container .section-title {
+        font-size: 3rem;
+    }
 }
 
 @media screen and (max-width: 576px) {
@@ -1013,6 +1017,10 @@ footer {
     }
 
     .stat-number {
+        font-size: 2.5rem;
+    }
+
+    .photography-title-container .section-title {
         font-size: 2.5rem;
     }
 }
