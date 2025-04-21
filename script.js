@@ -151,3 +151,92 @@ function checkStats() {
 // Check stats on page load and scroll
 window.addEventListener('load', checkStats);
 window.addEventListener('scroll', checkStats);
+
+// Photography section effects
+const photographySection = document.getElementById('photography');
+const photographyImage = document.querySelector('.photography-image');
+const photographyTitle = document.getElementById('photography-title');
+
+function handlePhotographyEffects() {
+    if (photographySection && photographyImage) {
+        const sectionTop = photographySection.getBoundingClientRect().top;
+        const sectionHeight = photographySection.offsetHeight;
+        const windowHeight = window.innerHeight;
+
+        // Calculate how far into the section we've scrolled (0 to 1)
+        let scrollProgress = 0;
+
+        if (sectionTop < windowHeight && sectionTop > -sectionHeight) {
+            // We're viewing the section
+            scrollProgress = Math.min(1, Math.max(0, 1 - (sectionTop / windowHeight)));
+
+            // Start with a zoomed in view and zoom out as we scroll
+            const scale = 1.5 - (scrollProgress * 0.5); // Scale from 1.5 to 1.0
+            photographyImage.style.transform = `scale(${scale})`;
+
+            // Increase text size as we scroll down
+            if (photographyTitle) {
+                // Base size is 4rem, increase up to 6rem based on scroll progress
+                const fontSize = 4 + (scrollProgress * 2);
+                photographyTitle.style.fontSize = `${fontSize}rem`;
+            }
+        }
+    }
+}
+
+// Gallery functionality
+const gallerySlider = document.querySelector('.gallery-slider');
+const gallerySlides = document.querySelectorAll('.gallery-slide');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const indicators = document.querySelectorAll('.gallery-indicator');
+
+let currentSlide = 0;
+const slideCount = gallerySlides.length;
+
+function updateGallery() {
+    // Update slider position
+    if (gallerySlider) {
+        gallerySlider.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    // Update indicators
+    indicators.forEach((indicator, index) => {
+        if (index === currentSlide) {
+            indicator.classList.add('active');
+        } else {
+            indicator.classList.remove('active');
+        }
+    });
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % slideCount;
+    updateGallery();
+}
+
+function prevSlide() {
+    currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+    updateGallery();
+}
+
+// Initialize gallery
+if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Add indicator click events
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            currentSlide = index;
+            updateGallery();
+        });
+    });
+
+    // Auto-advance gallery every 5 seconds
+    setInterval(nextSlide, 5000);
+}
+
+// Check photography effects on scroll
+window.addEventListener('load', handlePhotographyEffects);
+window.addEventListener('scroll', handlePhotographyEffects);

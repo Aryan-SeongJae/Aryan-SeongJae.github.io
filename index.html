@@ -345,16 +345,46 @@
     </section>
 
     <section id="photography" class="section">
+        <div class="photography-parallax">
+            <div class="photography-title-container">
+                <h2 class="section-title gradient-text" id="photography-title">Photography</h2>
+            </div>
+            <div class="photography-image-container">
+                <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Photography sample" class="photography-image">
+
+            </div>
+        </div>
         <div class="container">
-            <h2 class="section-title gradient-text">Photography</h2>
             <div class="photography-intro">
                 <p>Photography is my creative outlet. I enjoy capturing moments that tell stories and evoke emotions. Here's a glimpse of my work.</p>
             </div>
-            <div class="photography-grid">
-                <div class="photo-item">
-                    <img src="data/IMG_9453.jpg" alt="Photography sample">
+            <div class="gallery-container">
+                <div class="gallery-navigation">
+                    <button id="prev-btn" class="gallery-nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <div class="gallery-wrapper">
+                        <div class="gallery-slider">
+                            <div class="gallery-slide">
+                                <img src="data/DA9425D0-9080-49C4-ADD2-859ADD69DA69_1_105_c.jpeg" alt="Photography sample 1">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Photography sample 2">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="data/44F0BB34-FBAD-4908-A336-C5BD1E45DD7F_4_5005_c.jpeg" alt="Photography sample 3">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="data/D0DF7EEE-094F-4F13-A5B4-F7DE520787EC_1_105_c.jpeg" alt="Photography sample 4">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="next-btn" class="gallery-nav-btn"><i class="fas fa-chevron-right"></i></button>
                 </div>
-                <!-- More photos would be added here in a real implementation -->
+                <div class="gallery-indicators">
+                    <span class="gallery-indicator active" data-index="0"></span>
+                    <span class="gallery-indicator" data-index="1"></span>
+                    <span class="gallery-indicator" data-index="2"></span>
+                    <span class="gallery-indicator" data-index="3"></span>
+                </div>
             </div>
             <div class="section-button">
                 <a href="#" class="btn primary-btn">View Full Gallery</a>
