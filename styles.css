@@ -434,7 +434,7 @@ nav.scrolled {
 }
 
 .skill-item {
-    background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 229, 255, 0.1));
+    /* background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 229, 255, 0.1)); */
     background-size: 300% 300%;
     padding: 15px;
     border-radius: 8px;
