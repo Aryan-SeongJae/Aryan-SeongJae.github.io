@@ -3,6 +3,7 @@ const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 const navLink = document.querySelectorAll('.nav-link');
 const nav = document.querySelector('nav');
+const themeToggle = document.querySelector('.theme-toggle');
 
 // Mobile Menu Toggle
 hamburger.addEventListener('click', () => {
@@ -86,6 +87,34 @@ window.addEventListener('load', () => {
     document.body.classList.add('loaded');
 });
 
+
+// Theme Toggle Functionality
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+    } else if (savedTheme === 'dark') {
+        document.body.classList.add('inverted-theme');
+    }
+}
+
+// Initialize theme on page load
+initTheme();
+
+// Invert-based Dark Theme Toggle
+themeToggle.addEventListener('click', () => {
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme === 'light') {
+        document.body.classList.remove('light-theme');
+        document.body.classList.add('inverted-theme');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.body.classList.remove('inverted-theme');
+        document.body.classList.add('light-theme');
+        localStorage.setItem('theme', 'light');
+    }
+});
 
 // Add current year to footer copyright
 const yearSpan = document.querySelector('.current-year');
