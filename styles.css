@@ -417,6 +417,14 @@ nav.scrolled {
     margin-bottom: 20px;
     font-size: 1.5rem;
     color: var(--primary-color);
+    text-align: center;
+}
+
+
+.inverted-theme .skill-category h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    text-align: center;
 }
 
 .skills-grid {
@@ -432,7 +440,7 @@ nav.scrolled {
     border-radius: 8px;
     text-align: center;
     transition: var(--transition);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    /*border: 1px solid rgba(255, 255, 255, 0.05);*/
     text-wrap: auto;
 }
 
@@ -442,6 +450,11 @@ nav.scrolled {
     background: var(--gradient-1);
     background-size: 300% 300%;
     animation: gradient-shift 5s ease infinite;
+}
+
+.light-theme .skill-item{
+    /*border: 1px solid black;*/
+
 }
 
 .skill-name {
@@ -1301,7 +1314,7 @@ footer {
 }
 
 /* Fix skill category headings and timeline headers */
-.inverted-theme .skill-category h3,
+
 .inverted-theme .timeline-header h3 {
     color: #ffffff;
     border-bottom: 2px solid #ffffff;
@@ -1312,7 +1325,6 @@ footer {
 
 /* Fix project cards and skill items */
 .inverted-theme .project-card,
-.inverted-theme .skill-item,
 .inverted-theme .stat-box,
 .inverted-theme .timeline-content,
 .inverted-theme .education-card,
