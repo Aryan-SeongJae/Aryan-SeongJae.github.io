@@ -10,17 +10,31 @@
     --gradient-1: linear-gradient(135deg, #ffffff, #000);
     --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     --transition: all 0.3s ease;
+    --bg-translucent: rgba(255, 255, 255, 0.05);
+    --border-translucent: rgba(255, 255, 255, 0.05);
+    --hover-translucent: rgba(255, 255, 255, 0.08);
+    --overlay-bg: rgba(0, 0, 0, 0.7);
+    --indicator-bg: rgba(255, 255, 255, 0.3);
 }
 
 /* Light Theme */
 .light-theme {
+    --primary-color: #0066ff;
+    --secondary-color: #00e5ff;
     --dark-bg: #f5f5f5;
     --darker-bg: #e0e0e0;
     --light-text: #121212;
     --gray-text: #555555;
-    --box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+    --gradient-1: linear-gradient(135deg, #000000, #555555);
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --bg-translucent: rgba(0, 0, 0, 0.05);
+    --border-translucent: rgba(0, 0, 0, 0.05);
+    --hover-translucent: rgba(0, 0, 0, 0.08);
+    --overlay-bg: rgba(0, 0, 0, 0.5);
+    --indicator-bg: rgba(0, 0, 0, 0.2);
 }
 
+/* Reset and Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -54,6 +68,7 @@ img {
     height: auto;
 }
 
+/* Layout Components */
 .container {
     width: 90%;
     max-width: 1200px;
@@ -72,16 +87,12 @@ img {
     position: relative;
 }
 
-.gradient-text {
-    background: var(--gradient-1);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: inline-block;
-    animation: gradient-shift 5s ease infinite;
+.section-button {
+    text-align: center;
+    margin-top: 50px;
 }
 
+/* Animations */
 @keyframes gradient-shift {
     0% {
         background-position: 0% 50%;
@@ -94,6 +105,40 @@ img {
     }
 }
 
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Utility Classes */
+.gradient-text {
+    background: var(--gradient-1);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    animation: gradient-shift 5s ease infinite;
+}
+
+/* Button Styles */
 .btn {
     display: inline-block;
     padding: 12px 30px;
@@ -151,15 +196,9 @@ img {
     transform: translateY(-3px);
 }
 
-.section-button {
-    text-align: center;
-    margin-top: 50px;
-}
-
 /* Header & Navigation */
 header {
     height: 100vh;
-    /*background-color: var(--darker-bg);*/
     position: relative;
     overflow: hidden;
     background-image: url('data/black.png');
@@ -169,8 +208,6 @@ header {
 
 .light-theme header {
     background-image: url('data/white.png');
-    background-size: cover;
-    background-position: center;
 }
 
 header::before {
@@ -180,24 +217,10 @@ header::before {
     left: 0;
     width: 100%;
     height: 100%;
-    /* background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(78, 205, 196, 0.1)); */
     z-index: 1;
 }
 
 nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 30px 50px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    transition: var(--transition);
-}
-
-.light-theme nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -218,17 +241,13 @@ nav.scrolled {
 
 .light-theme nav.scrolled {
     background-color: rgba(245, 245, 245, 0.95);
-    color: #000;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }
 
 .logo h1 {
     font-size: 1.8rem;
     font-weight: 700;
-    background: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: white;
+    color: var(--light-text);
 }
 
 .nav-links {
@@ -360,7 +379,7 @@ nav.scrolled {
 }
 
 .stat-box {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-translucent);
     border-radius: 15px;
     padding: 30px;
     text-align: center;
@@ -368,13 +387,18 @@ nav.scrolled {
     min-width: 200px;
     box-shadow: var(--box-shadow);
     transition: var(--transition);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-translucent);
 }
 
 .stat-box:hover {
     transform: translateY(-10px);
     background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 229, 255, 0.1));
     border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.light-theme .stat-box:hover {
+    background: linear-gradient(135deg, rgba(0, 102, 255, 0.05), rgba(0, 229, 255, 0.05));
+    border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .stat-icon {
@@ -420,13 +444,6 @@ nav.scrolled {
     text-align: center;
 }
 
-
-.inverted-theme .skill-category h3 {
-    margin-bottom: 20px;
-    font-size: 1.5rem;
-    text-align: center;
-}
-
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -434,13 +451,11 @@ nav.scrolled {
 }
 
 .skill-item {
-    /* background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 229, 255, 0.1)); */
     background-size: 300% 300%;
     padding: 15px;
     border-radius: 8px;
     text-align: center;
     transition: var(--transition);
-    /*border: 1px solid rgba(255, 255, 255, 0.05);*/
     text-wrap: auto;
 }
 
@@ -452,9 +467,12 @@ nav.scrolled {
     animation: gradient-shift 5s ease infinite;
 }
 
-.light-theme .skill-item{
-    /*border: 1px solid black;*/
-
+.light-theme .skill-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow);
+    background: linear-gradient(135deg, #e0e0e0, #ffffff);
+    background-size: 300% 300%;
+    animation: gradient-shift 5s ease infinite;
 }
 
 .skill-name {
@@ -469,7 +487,7 @@ nav.scrolled {
 }
 
 .project-card {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--bg-translucent);
     border-radius: 10px;
     overflow: hidden;
     box-shadow: var(--box-shadow);
@@ -494,7 +512,7 @@ nav.scrolled {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--overlay-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -514,7 +532,7 @@ nav.scrolled {
 .project-link {
     width: 50px;
     height: 50px;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--bg-translucent);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -567,9 +585,6 @@ nav.scrolled {
     max-width: 800px;
     margin: 0 auto;
 }
-/* .light-theme .timeline::before {
-    background: var(--gradient-1);
-} */
 
 .timeline::before {
     content: '';
@@ -584,39 +599,9 @@ nav.scrolled {
     animation: gradient-shift 5s ease infinite;
 }
 
-.inverted-theme .timeline::before
-{
-    
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 100%;
-    background: #fff;
-    background-size: 300% 300%;
-    animation: gradient-shift 5s ease infinite;
-}
-
 .timeline-item {
     position: relative;
     margin-bottom: 50px;
-}
-
-.inverted-theme .timeline-dot
-{
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff !important;
-    background-size: 300% 300%;
-    animation: gradient-shift 5s ease infinite;
-    z-index: 1;
 }
 
 .timeline-dot {
@@ -637,7 +622,7 @@ nav.scrolled {
     position: relative;
     width: calc(50% - 40px);
     padding: 25px;
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--bg-translucent);
     border-radius: 10px;
     box-shadow: var(--box-shadow);
 }
@@ -661,8 +646,6 @@ nav.scrolled {
     animation: gradient-shift 5s ease infinite;
     display: inline-block;
 }
-
-#important
 
 .company {
     font-weight: 500;
@@ -710,7 +693,7 @@ nav.scrolled {
 }
 
 .education-card {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--bg-translucent);
     border-radius: 10px;
     padding: 30px;
     box-shadow: var(--box-shadow);
@@ -721,7 +704,7 @@ nav.scrolled {
 
 .education-card:hover {
     transform: translateY(-5px);
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: var(--hover-translucent);
 }
 
 .education-icon {
@@ -794,6 +777,10 @@ nav.scrolled {
     transition: font-size 0.3s ease;
 }
 
+.light-theme .photography-title-container .section-title {
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
 .photography-image-container {
     position: absolute;
     top: 0;
@@ -811,6 +798,10 @@ nav.scrolled {
     transform-origin: center;
     transition: transform 0.3s ease;
     filter: brightness(0.7);
+}
+
+.light-theme .photography-image {
+    filter: none;
 }
 
 .photography-intro {
@@ -898,7 +889,7 @@ nav.scrolled {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: var(--indicator-bg);
     cursor: pointer;
     transition: var(--transition);
 }
@@ -948,7 +939,6 @@ nav.scrolled {
     animation: gradient-shift 3s ease infinite;
 }
 
-
 .social-links {
     display: flex;
     justify-content: center;
@@ -959,7 +949,7 @@ nav.scrolled {
 .social-link {
     width: 50px;
     height: 50px;
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--bg-translucent);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -987,29 +977,6 @@ footer {
     color: var(--gray-text);
 }
 
-/* Animations */
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* Responsive Design */
 @media screen and (max-width: 992px) {
     .about-content {
@@ -1035,11 +1002,11 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .inverted-theme .timeline:before, .timeline::before {
+    .timeline::before {
         left: 30px;
     }
 
-    .inverted-theme .timeline-dot, .timeline-dot {
+    .timeline-dot {
         left: 30px;
     }
 
@@ -1134,267 +1101,4 @@ footer {
     .photography-title-container .section-title {
         font-size: 2.5rem;
     }
-}
-
-
-/* Monochrome Filter for Light Mode */
-.light-theme {
-    filter: grayscale(100%);
-    transition: filter 0.3s ease-in-out;
-}
-
-/* Keep images colored even in light mode */
-.light-theme img {
-    filter: none !important;
-}
-
-/* Exclude other elements explicitly if needed (icons, gradients, buttons, etc.) */
-.light-theme .fab,
-.light-theme .fas,
-.light-theme .gradient-text,
-.light-theme .btn,
-.light-theme .social-link,
-.light-theme .stat-icon,
-.light-theme .stat-number,
-.light-theme .project-link,
-.light-theme .tag,
-.light-theme .timeline-dot,
-.light-theme .timeline-body li::before,
-.light-theme .education-icon,
-.light-theme .contact-icon,
-.light-theme .gallery-nav-btn,
-.light-theme .gallery-indicator.active {
-    filter: none !important;
-}
-
-/* Strictly Jet Black Titles & Headings in Light Mode */
-.light-theme h1,
-.light-theme h2,
-.light-theme h3,
-.light-theme h4,
-.light-theme h5,
-.light-theme h6,
-.light-theme .section-title,
-.light-theme .project-title,
-.light-theme .timeline-header h3,
-.light-theme .education-info h3,
-.light-theme .contact-text h3,
-.light-theme .logo h1,
-.light-theme .nav-link {
-    color: #000000 !important;
-    animation: none !important;
-}
-
-/* Subtle Dark Shift for Paragraph and Body Texts */
-@keyframes darkShift {
-    0% { color: #000000; }
-    50% { color: #333333; }
-    100% { color: #000000; }
-}
-
-.light-theme body,
-.light-theme p,
-.light-theme .project-description,
-.light-theme .about-text p,
-.light-theme .timeline-content,
-.light-theme .education-info,
-.light-theme .footer-content p,
-.light-theme .skill-name,
-.light-theme .stat-title,
-.light-theme .contact-text,
-.light-theme .institution,
-.light-theme .description,
-.light-theme .date {
-    animation: darkShift 6s ease-in-out infinite;
-}
-
-/* Exclude UI elements explicitly from animation */
-.light-theme .btn,
-.light-theme .gradient-text,
-.light-theme .fab,
-.light-theme .fas,
-.light-theme .social-link,
-.light-theme .stat-icon,
-.light-theme .stat-number,
-.light-theme .project-link,
-.light-theme .tag,
-.light-theme .timeline-dot,
-.light-theme .timeline-body li::before,
-.light-theme .education-icon,
-.light-theme .contact-icon,
-.light-theme .gallery-nav-btn,
-.light-theme .gallery-indicator.active {
-    animation: none !important;
-}
-
-
-
-/* Force Images to Stay Colored in Monochrome Light Theme */
-.light-theme img,
-.light-theme .photography-image,
-.light-theme .gallery-slide img,
-.light-theme .about-image img {
-    filter: grayscale(0%) !important;
-}
-
-/* Inverted Theme: Black and white only */
-.inverted-theme {
-    --primary-color: #ffffff;
-    --secondary-color: #ffffff;
-    --dark-bg: #000000;
-    --darker-bg: #000000;
-    --light-text: #ffffff;
-    --gray-text: #ffffff;
-    --gradient-1: none;
-    --gradient-2: none;
-    background-color: #000000;
-    color: #ffffff;
-}
-
-/* Fix images in dark mode */
-.inverted-theme img {
-    filter: grayscale(100%);
-}
-
-/* Override gradients with solid colors */
-.inverted-theme .gradient-text {
-    background: none;
-    -webkit-background-clip: initial;
-    background-clip: initial;
-    color: #ffffff;
-    animation: none;
-}
-
-/* Fix buttons in dark mode */
-.inverted-theme .btn {
-    background: #000000;
-    color: #ffffff;
-    border: 1px solid #ffffff;
-    animation: none;
-}
-
-.inverted-theme .primary-btn {
-    background: #ffffff;
-    color: #000000;
-    animation: none;
-}
-
-.inverted-theme .primary-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
-    animation: none;
-}
-
-.inverted-theme .secondary-btn::before {
-    background: #ffffff;
-    animation: none;
-}
-
-/* Fix all other colored elements */
-.inverted-theme .stat-icon,
-.inverted-theme .stat-number,
-.inverted-theme .education-icon,
-.inverted-theme .contact-icon,
-.inverted-theme .gallery-nav-btn,
-.inverted-theme .gallery-indicator.active,
-.inverted-theme .timeline-dot,
-.inverted-theme .timeline-body li::before,
-.inverted-theme .project-link,
-.inverted-theme .tag,
-.inverted-theme .social-link:hover,
-/* .inverted-theme .logo h1, */
-.inverted-theme .fab,
-.inverted-theme .fas,
-.inverted-theme i {
-    background: #000;
-    color: #fff;
-    -webkit-background-clip: initial;
-    background-clip: initial;
-    animation: none;
-}
-
-/* Fix skill category headings and timeline headers */
-
-.inverted-theme .timeline-header h3 {
-    color: #ffffff;
-    border-bottom: 2px solid #ffffff;
-    padding-bottom: 5px;
-    margin-bottom: 15px;
-    display: inline-block;
-}
-
-/* Fix project cards and skill items */
-.inverted-theme .project-card,
-.inverted-theme .stat-box,
-.inverted-theme .timeline-content,
-.inverted-theme .education-card,
-.inverted-theme .social-link {
-    background-color: #000000;
-    border: 1px solid #ffffff;
-}
-
-.inverted-theme .project-card:hover,
-.inverted-theme .skill-item:hover,
-.inverted-theme .stat-box:hover {
-    background-color: #000000;
-    transform: translateY(-5px);
-}
-
-/* Fix project image backgrounds */
-.inverted-theme .project-image {
-    background: #000000;
-    border-bottom: 1px solid #ffffff;
-    animation: none;
-}
-
-.inverted-theme .project-overlay {
-    background: rgba(0, 0, 0, 0.7);
-}
-
-/* Fix text colors */
-.inverted-theme p,
-.inverted-theme h1,
-.inverted-theme h2,
-.inverted-theme h3,
-.inverted-theme h4,
-.inverted-theme h5,
-.inverted-theme h6,
-.inverted-theme a,
-.inverted-theme .nav-link,
-.inverted-theme .project-description,
-.inverted-theme .date,
-.inverted-theme .institution,
-.inverted-theme .description,
-.inverted-theme .footer-content p,
-.inverted-theme .skill-name,
-.inverted-theme .stat-title,
-.inverted-theme .company {
-    color: #ffffff;
-}
-
-/* Fix navigation bar */
-.inverted-theme nav.scrolled {
-    background-color: rgba(0, 0, 0, 0.95);
-    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
-}
-
-/* Fix photography section */
-.inverted-theme .photography-image {
-    filter: grayscale(100%) brightness(1);
-}
-
-/* Fix footer */
-.inverted-theme footer {
-    background-color: #000000;
-    border-top: 1px solid #ffffff;
-}
-
-/* Fix hamburger menu */
-.inverted-theme .bar {
-    background-color: #ffffff;
-}
-
-/* Fix box shadows */
-.inverted-theme {
-    --box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
 }

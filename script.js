@@ -93,24 +93,21 @@ function initTheme() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') {
         document.body.classList.add('light-theme');
-    } else if (savedTheme === 'dark') {
-        document.body.classList.add('inverted-theme');
     }
+    // Default is dark theme (no class needed)
 }
 
 // Initialize theme on page load
 initTheme();
 
-// Invert-based Dark Theme Toggle
+// Theme Toggle
 themeToggle.addEventListener('click', () => {
     const currentTheme = localStorage.getItem('theme');
 
     if (currentTheme === 'light') {
         document.body.classList.remove('light-theme');
-        document.body.classList.add('inverted-theme');
         localStorage.setItem('theme', 'dark');
     } else {
-        document.body.classList.remove('inverted-theme');
         document.body.classList.add('light-theme');
         localStorage.setItem('theme', 'light');
     }
