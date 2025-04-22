@@ -1,7 +1,7 @@
 /* Global Styles */
 :root {
     /* Dark Theme (Default) */
-    --primary-color: #0066ff;
+    --primary-color: #0c0c0c;
     --secondary-color: #00e5ff;
     --dark-bg: #13110f;
     --darker-bg: #0a0a0a;
@@ -19,7 +19,7 @@
 
 /* Light Theme */
 .light-theme {
-    --primary-color: #0066ff;
+    --primary-color: #161617;
     --secondary-color: #00e5ff;
     --dark-bg: #f5f5f5;
     --darker-bg: #e0e0e0;
@@ -158,6 +158,10 @@ img {
     animation: gradient-shift 5s ease infinite;
     color: var(--light-text);
     box-shadow: var(--box-shadow);
+}
+
+.light-theme .primary-btn {
+    color: white;
 }
 
 .primary-btn:hover {
@@ -470,13 +474,14 @@ nav.scrolled {
 .light-theme .skill-item:hover {
     transform: translateY(-5px);
     box-shadow: var(--box-shadow);
-    background: linear-gradient(135deg, #e0e0e0, #ffffff);
+    background: linear-gradient(90deg, #ffffff, #928d8d);
     background-size: 300% 300%;
     animation: gradient-shift 5s ease infinite;
 }
 
 .skill-name {
     font-weight: 500;
+    color: black;
 }
 
 /* Projects Section */
@@ -577,6 +582,7 @@ nav.scrolled {
     border-radius: 50px;
     font-size: 0.8rem;
     font-weight: 500;
+    color: white;
 }
 
 /* Experience Section */
