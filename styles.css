@@ -228,7 +228,7 @@ nav.scrolled {
     background: transparent;
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    color: white;
 }
 
 .nav-links {
