@@ -457,12 +457,14 @@ nav.scrolled {
 }
 
 .skill-item {
+    background-color: #1e1c1a; /* Lighter shade of black for dark mode */
     background-size: 300% 300%;
     padding: 15px;
     border-radius: 8px;
     text-align: center;
     transition: var(--transition);
     text-wrap: auto;
+    border-color: var(--border-translucent);
 }
 
 .skill-item:hover {
@@ -484,6 +486,10 @@ nav.scrolled {
 .skill-name {
     font-weight: 500;
     color: white;
+}
+
+.light-theme .skill-item {
+    background-color: #e8e8e8; /* Slightly darker shade of white for light mode */
 }
 
 .light-theme .skill-name {
