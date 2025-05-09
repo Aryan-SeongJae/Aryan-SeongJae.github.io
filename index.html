@@ -5,51 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aryan Jain | Portfolio</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                <h1>AJ</h1>
-            </div>
-            <div class="nav-links">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#statistics" class="nav-link">Statistics</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#photography" class="nav-link">Photography</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            <div class="theme-toggle">
-                <i class="fas fa-moon"></i>
-            </div>
-            <div class="hamburger">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-            </div>
-        </nav>
-        <div class="hero">
-            <div class="hero-content">
-                <h1 class="gradient-text">Aryan Jain</h1>
-                <p>Software Engineer | Developer | Photographer</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn primary-btn">View Projects</a>
-                    <a href="#contact" class="btn primary-btn">Contact Me</a>
-                </div>
+<header>
+    <nav>
+        <div class="logo">
+            <h1>AJ</h1>
+        </div>
+        <div class="nav-links" id="main-nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#statistics" class="nav-link">Statistics</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#photography" class="nav-link">Photography</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme" title="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </div>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav-links">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </nav>
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="gradient-text">Aryan Jain</h1>
+            <p>Software Engineer | Developer | Photographer</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary-btn">View Projects</a>
+                <a href="#contact" class="btn primary-btn">Contact Me</a>
             </div>
         </div>
-    </header>
+    </div>
+</header>
 
-    <section id="about" class="section">
+<main>
+    <section id="about" class="section" aria-labelledby="about-title">
         <div class="container">
-            <h2 class="section-title gradient-text">About Me</h2>
+            <h2 id="about-title" class="section-title gradient-text">About Me</h2>
             <div class="about-content">
                 <div class="about-image">
-                    <img src="data/IMG_9453.jpg" alt="Aryan Jain">
+                    <img src="data/IMG_9453.jpg" alt="Aryan Jain, smiling.">
                 </div>
                 <div class="about-text">
                     <p>Greetings of the day! I'm Aryan Jain, a passionate data analyst with a strong foundation in data science and a keen interest in developing innovative solutions by analyzing trends and data.</p>
@@ -60,26 +61,26 @@
         </div>
     </section>
 
-    <section id="statistics" class="section">
+    <section id="statistics" class="section" aria-labelledby="statistics-title">
         <div class="container">
-            <h2 class="section-title gradient-text">My Statistics</h2>
+            <h2 id="statistics-title" class="section-title gradient-text">My Statistics</h2>
             <div class="stats-container">
                 <div class="stat-box">
-                    <div class="stat-icon">
+                    <div class="stat-icon" aria-hidden="true">
                         <i class="fab fa-github"></i>
                     </div>
                     <div class="stat-number" id="repo-count">25</div>
                     <div class="stat-title">GitHub Repositories</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-icon">
+                    <div class="stat-icon" aria-hidden="true">
                         <i class="fas fa-code-branch"></i>
                     </div>
                     <div class="stat-number" id="project-count">42</div>
                     <div class="stat-title">Projects Completed</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-icon">
+                    <div class="stat-icon" aria-hidden="true">
                         <i class="fas fa-briefcase"></i>
                     </div>
                     <div class="stat-number" id="internship-count">3</div>
@@ -89,96 +90,60 @@
         </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="skills" class="section" aria-labelledby="skills-title">
         <div class="container">
-            <h2 class="section-title gradient-text">Skills</h2>
+            <h2 id="skills-title" class="section-title gradient-text">Skills</h2>
             <div class="skills-container">
                 <div class="skill-category">
                     <h3>Programming Languages</h3>
                     <div class="skills-grid">
-                        <div class="skill-item">
-                            <span class="skill-name">Python</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">R (Programming Language)</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Java</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Apple Swift</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">HTML/CSS</span>
-                        </div>
-                        <div class = "skill-item">
-                            <span class="skill-name">SQL (MySQL, PostgreSQL, SQLite)</span>
-                        </div>
-                        <div class = "skill-item">
-                            <span class="skill-name">Mongo DB</span>
-                        </div>
+                        <div class="skill-item"><span class="skill-name">Python</span></div>
+                        <div class="skill-item"><span class="skill-name">R (Programming Language)</span></div>
+                        <div class="skill-item"><span class="skill-name">Java</span></div>
+                        <div class="skill-item"><span class="skill-name">Apple Swift</span></div>
+                        <div class="skill-item"><span class="skill-name">HTML/CSS</span></div>
+                        <div class="skill-item"><span class="skill-name">SQL (MySQL, PostgreSQL, SQLite)</span></div>
+                        <div class="skill-item"><span class="skill-name">Mongo DB</span></div>
                     </div>
                 </div>
                 <div class="skill-category">
                     <h3>Tools & "IDE's"</h3>
                     <div class="skills-grid">
-                        <div class="skill-item">
-                            <span class="skill-name">Power BI</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Microsoft Excel</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Tableau</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Jetbrain IDE's</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Git</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Github</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Amazon Web Services (AWS)</span>
-                        </div>
+                        <div class="skill-item"><span class="skill-name">Power BI</span></div>
+                        <div class="skill-item"><span class="skill-name">Microsoft Excel</span></div>
+                        <div class="skill-item"><span class="skill-name">Tableau</span></div>
+                        <div class="skill-item"><span class="skill-name">Jetbrain IDE's</span></div>
+                        <div class="skill-item"><span class="skill-name">Git</span></div>
+                        <div class="skill-item"><span class="skill-name">Github</span></div>
+                        <div class="skill-item"><span class="skill-name">Amazon Web Services (AWS)</span></div>
                     </div>
                 </div>
                 <div class="skill-category">
                     <h3>Core Skills</h3>
                     <div class="skills-grid">
-                        <div class="skill-item">
-                            <span class="skill-name">Data Preparation</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Data Standardization</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Data Visualization</span>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Relational and Non Relational Databases</span>
-                        </div>
+                        <div class="skill-item"><span class="skill-name">Data Preparation</span></div>
+                        <div class="skill-item"><span class="skill-name">Data Standardization</span></div>
+                        <div class="skill-item"><span class="skill-name">Data Visualization</span></div>
+                        <div class="skill-item"><span class="skill-name">Relational and Non Relational Databases</span></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="projects" class="section">
+    <section id="projects" class="section" aria-labelledby="projects-title">
         <div class="container">
-            <h2 class="section-title gradient-text">Projects</h2>
+            <h2 id="projects-title" class="section-title gradient-text">Projects</h2>
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-image">
                         <div class="project-overlay">
                             <div class="project-links">
-                                <a href="https://github.com/Aryan-SeongJae/Peak-Mountain-Resort-Data-Driven-Safety-and-Financial-Strategy" target="_blank" class="project-link">
-                                    <i class="fab fa-github"></i>
+                                <a href="https://github.com/Aryan-SeongJae/Peak-Mountain-Resort-Data-Driven-Safety-and-Financial-Strategy" target="_blank" class="project-link" aria-label="View Peak Mountain Resort project on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
                                 </a>
-                                <a href="https://github.com/Aryan-SeongJae/Peak-Mountain-Resort-Data-Driven-Safety-and-Financial-Strategy/blob/main/Peak_Mountain_Resort_Detailed_Strategy.pdf" target="_blank" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
+                                <a href="https://github.com/Aryan-SeongJae/Peak-Mountain-Resort-Data-Driven-Safety-and-Financial-Strategy/blob/main/Peak_Mountain_Resort_Detailed_Strategy.pdf" target="_blank" class="project-link" aria-label="View Peak Mountain Resort project details (external link)">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>
@@ -187,14 +152,7 @@
                         <h3 class="project-title">Peak Mountain Resort Data Driven Safety and Financial Strategy</h3>
                         <p class="project-description">I participated in a case competition organized by Bolt UBC which is data analytics club. We were given financials, customer sentiments, and incidents data sheet of this resort and were asked to present solutions to solve the financial and operation troubles the resort is facing. </p>
                         <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Tableau</span>
-                            <span class="tag">Natural Language Processing (NLP)</span>
-                            <span class="tag">Linear and Logistic Regression models</span>
-                            <span class="tag">Data Visualization</span>
-                            <span class="tag">Microsoft Powerpoint</span>
-                            <span class="tag">Microsoft Excel</span>
-                            <span class="tag">Power tools</span>
+                            <span class="tag">Python</span> <span class="tag">Tableau</span> <span class="tag">Natural Language Processing (NLP)</span> <span class="tag">Linear and Logistic Regression models</span> <span class="tag">Data Visualization</span> <span class="tag">Microsoft Powerpoint</span> <span class="tag">Microsoft Excel</span> <span class="tag">Power tools</span>
                         </div>
                     </div>
                 </div>
@@ -203,11 +161,11 @@
                     <div class="project-image">
                         <div class="project-overlay">
                             <div class="project-links">
-                                <a href="https://github.com/Aryan-SeongJae/Credit-Card-Project" target="_blank" class="project-link">
-                                    <i class="fab fa-github"></i>
+                                <a href="https://github.com/Aryan-SeongJae/Credit-Card-Project" target="_blank" class="project-link" aria-label="View Credit Card Default Prediction project on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
                                 </a>
-                                <a href="https://github.com/Aryan-SeongJae/Credit-Card-Project/blob/main/Credit%20Card.ipynb" target="_blank" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
+                                <a href="https://github.com/Aryan-SeongJae/Credit-Card-Project/blob/main/Credit%20Card.ipynb" target="_blank" class="project-link" aria-label="View Credit Card Default Prediction project details (external link)">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>
@@ -216,10 +174,7 @@
                         <h3 class="project-title">Credit Card Default Prediction Project</h3>
                         <p class="project-description">This project implements a machine learning solution to predict credit card payment defaults using a comprehensive dataset of credit card clients. The system analyzes historical payment data, demographic information, and credit records to identify patterns that may indicate a potential default risk.</p>
                         <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Machine Learning using scikit-learn</span>
-                            <span class="tag">Pandas for Data Manipulation</span>
-                            <span class="tag">Logistic Regression for Predictive Modelling</span>
+                            <span class="tag">Python</span> <span class="tag">Machine Learning using scikit-learn</span> <span class="tag">Pandas for Data Manipulation</span> <span class="tag">Logistic Regression for Predictive Modelling</span>
                         </div>
                     </div>
                 </div>
@@ -228,8 +183,8 @@
                     <div class="project-image">
                         <div class="project-overlay">
                             <div class="project-links">
-                                <a href="https://github.com/Aryan-SeongJae/PianoNote" target="_blank" class="project-link">
-                                    <i class="fab fa-github"></i>
+                                <a href="https://github.com/Aryan-SeongJae/PianoNote" target="_blank" class="project-link" aria-label="View Piano Note project on GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>
@@ -238,8 +193,7 @@
                         <h3 class="project-title">Piano Note</h3>
                         <p class="project-description">The PiaNote is a Java desktop game that allows users to improve their music note recognition skills in a very fun and interactive way. The game will play a music note and the user has to correctly identify the notes by clicking on the correct note from the options given.</p>
                         <div class="project-tags">
-                            <span class="tag">Java</span>
-                            <span class="tag">JSON</span>
+                            <span class="tag">Java</span> <span class="tag">JSON</span>
                         </div>
                     </div>
                 </div>
@@ -250,13 +204,12 @@
         </div>
     </section>
 
-    <section id="experience" class="section">
+    <section id="experience" class="section" aria-labelledby="experience-title">
         <div class="container">
-            <h2 class="section-title gradient-text">Professional Experience</h2>
+            <h2 id="experience-title" class="section-title gradient-text">Professional Experience</h2>
             <div class="timeline">
-
                 <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
                             <h3>Data Analyst Intern</h3>
@@ -274,9 +227,8 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
                             <h3>Chief Administrative Officer</h3>
@@ -292,9 +244,8 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
                             <h3>Director of Vocational Services</h3>
@@ -310,20 +261,16 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-
-    <section id="education" class="section">
+    <section id="education" class="section" aria-labelledby="education-title">
         <div class="container">
-            <h2 class="section-title gradient-text">Education</h2>
+            <h2 id="education-title" class="section-title gradient-text">Education</h2>
             <div class="education-grid">
                 <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-university"></i>
-                    </div>
+                    <div class="education-icon" aria-hidden="true"><i class="fas fa-university"></i></div>
                     <div class="education-info">
                         <h3>University</h3>
                         <p class="institution">University of British Columbia</p>
@@ -331,11 +278,8 @@
                         <p class="description">Bachelor of Science in Combined Major in Sciences (Statistics, Physics, and Environmental Science)</p>
                     </div>
                 </div>
-
                 <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-school"></i>
-                    </div>
+                    <div class="education-icon" aria-hidden="true"><i class="fas fa-school"></i></div>
                     <div class="education-info">
                         <h3>High School</h3>
                         <p class="institution">Amity International School, Sector-43, Gurgaon, India</p>
@@ -347,46 +291,50 @@
         </div>
     </section>
 
-    <section id="photography" class="section">
+    <section id="photography" class="section" aria-labelledby="photography-main-title">
         <div class="photography-parallax">
             <div class="photography-title-container">
                 <h2 class="section-title gradient-text" id="photography-title">Photography</h2>
             </div>
             <div class="photography-image-container">
-                <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Photography sample" class="photography-image">
-
+                <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="A sample of Aryan Jain's photography, showcasing a scenic view." class="photography-image">
             </div>
         </div>
         <div class="container">
+            <h2 id="photography-main-title" class="section-title gradient-text sr-only">Photography Showcase</h2>
             <div class="photography-intro">
                 <p>Photography is my creative outlet. I enjoy capturing moments that tell stories and evoke emotions. Here's a glimpse of my work.</p>
             </div>
-            <div class="gallery-container">
+            <div class="gallery-container" role="region" aria-label="Photography slideshow">
                 <div class="gallery-navigation">
-                    <button id="prev-btn" class="gallery-nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button id="prev-btn" class="gallery-nav-btn" aria-label="Previous slide">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
                     <div class="gallery-wrapper">
                         <div class="gallery-slider">
-                            <div class="gallery-slide">
-                                <img src="data/DA9425D0-9080-49C4-ADD2-859ADD69DA69_1_105_c.jpeg" alt="Photography sample 1">
+                            <div class="gallery-slide" role="group" aria-label="Slide 1 of 4">
+                                <img src="data/DA9425D0-9080-49C4-ADD2-859ADD69DA69_1_105_c.jpeg" alt="Photography sample 1: A serene landscape.">
                             </div>
-                            <div class="gallery-slide">
-                                <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Photography sample 2">
+                            <div class="gallery-slide" role="group" aria-label="Slide 2 of 4">
+                                <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Photography sample 2: A vibrant city street.">
                             </div>
-                            <div class="gallery-slide">
-                                <img src="data/44F0BB34-FBAD-4908-A336-C5BD1E45DD7F_4_5005_c.jpeg" alt="Photography sample 3">
+                            <div class="gallery-slide" role="group" aria-label="Slide 3 of 4">
+                                <img src="data/44F0BB34-FBAD-4908-A336-C5BD1E45DD7F_4_5005_c.jpeg" alt="Photography sample 3: Abstract light patterns.">
                             </div>
-                            <div class="gallery-slide">
-                                <img src="data/D0DF7EEE-094F-4F13-A5B4-F7DE520787EC_1_105_c.jpeg" alt="Photography sample 4">
+                            <div class="gallery-slide" role="group" aria-label="Slide 4 of 4">
+                                <img src="data/D0DF7EEE-094F-4F13-A5B4-F7DE520787EC_1_105_c.jpeg" alt="Photography sample 4: Portrait with soft focus.">
                             </div>
                         </div>
                     </div>
-                    <button id="next-btn" class="gallery-nav-btn"><i class="fas fa-chevron-right"></i></button>
+                    <button id="next-btn" class="gallery-nav-btn" aria-label="Next slide">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
                 </div>
-                <div class="gallery-indicators">
-                    <span class="gallery-indicator active" data-index="0"></span>
-                    <span class="gallery-indicator" data-index="1"></span>
-                    <span class="gallery-indicator" data-index="2"></span>
-                    <span class="gallery-indicator" data-index="3"></span>
+                <div class="gallery-indicators" role="tablist" aria-label="Slideshow pagination">
+                    <span class="gallery-indicator active" role="tab" aria-selected="true" aria-controls="gallery-slide-1" data-index="0" title="Go to slide 1"></span>
+                    <span class="gallery-indicator" role="tab" aria-selected="false" aria-controls="gallery-slide-2" data-index="1" title="Go to slide 2"></span>
+                    <span class="gallery-indicator" role="tab" aria-selected="false" aria-controls="gallery-slide-3" data-index="2" title="Go to slide 3"></span>
+                    <span class="gallery-indicator" role="tab" aria-selected="false" aria-controls="gallery-slide-4" data-index="3" title="Go to slide 4"></span>
                 </div>
             </div>
             <div class="section-button">
@@ -395,24 +343,20 @@
         </div>
     </section>
 
-    <section id="contact" class="section">
+    <section id="contact" class="section" aria-labelledby="contact-title">
         <div class="container">
-            <h2 class="section-title gradient-text">Get In Touch</h2>
+            <h2 id="contact-title" class="section-title gradient-text">Get In Touch</h2>
             <div class="contact-content">
                 <div class="contact-info">
                     <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
+                        <div class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
                         <div class="contact-text">
                             <h3>Email</h3>
                             <p><a href="mailto:nasaesaaryan@gmail.com">nasaesaaryan@gmail.com</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
+                        <div class="contact-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="contact-text">
                             <h3>Location</h3>
                             <p>Vancouver, Canada</p>
@@ -421,31 +365,32 @@
                 </div>
             </div>
             <div class="social-links">
-                <a href="https://github.com/Aryan-SeongJae" target="_blank" class="social-link">
-                    <i class="fab fa-github"></i>
+                <a href="https://github.com/Aryan-SeongJae" target="_blank" class="social-link" aria-label="Aryan Jain on GitHub">
+                    <i class="fab fa-github" aria-hidden="true"></i>
                 </a>
-                <a href="www.linkedin.com/in/aryan-jain-4357241b9" target="_blank" class="social-link">
-                    <i class="fab fa-linkedin"></i>
+                <a href="https://www.linkedin.com/in/aryan-jain-4357241b9" target="_blank" class="social-link" aria-label="Aryan Jain on LinkedIn">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
                 </a>
-                <a href="https://x.com/AryanJainnasa" target="_blank" class="social-link">
-                    <i class="fab fa-twitter"></i>
+                <a href="https://x.com/AryanJainnasa" target="_blank" class="social-link" aria-label="Aryan Jain on X (formerly Twitter)">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
                 </a>
-                <a href="https://instagram.com/hi_aj958" target="_blank" class="social-link">
-                    <i class="fab fa-instagram"></i>
+                <a href="https://instagram.com/hi_aj958" target="_blank" class="social-link" aria-label="Aryan Jain on Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
     </section>
+</main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; <span class="current-year">2025</span> Aryan Jain. All Rights Reserved.</p>
-                <p>Designed and built with ❤️</p>
-            </div>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <p>© <span class="current-year">2024</span> Aryan Jain. All Rights Reserved.</p>
+            <p>Designed and built with <span role="img" aria-label="love">❤️</span></p>
         </div>
-    </footer>
+    </div>
+</footer>
 
-    <script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

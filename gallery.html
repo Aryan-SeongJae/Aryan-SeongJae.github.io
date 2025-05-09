@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photography Gallery | Aryan Jain</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="page-gallery"> <!-- Added class "page-gallery" -->
+<body class="page-gallery">
 <header>
     <nav>
         <div class="logo">
             <h1>AJ</h1>
         </div>
-        <div class="nav-links">
+        <div class="nav-links" id="main-nav-links-gallery">
             <a href="index.html#about" class="nav-link">About</a>
             <a href="index.html#statistics" class="nav-link">Statistics</a>
             <a href="index.html#projects" class="nav-link">Projects</a>
@@ -23,82 +23,83 @@
             <a href="index.html#photography" class="nav-link">Photography</a>
             <a href="index.html#contact" class="nav-link">Contact</a>
         </div>
-        <div class="theme-toggle">
+        <div class="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme" title="Toggle theme">
             <i class="fas fa-moon"></i>
         </div>
-        <div class="hamburger">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav-links-gallery">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
     </nav>
 </header>
 
-<section class="photography-parallax">
+<section class="photography-parallax" aria-labelledby="gallery-parallax-title">
     <div class="photography-title-container">
-        <h2 class="section-title gradient-text" id="photography-title">Memories</h2>
+        <h2 class="section-title gradient-text" id="photography-title">Photography Gallery</h2>
     </div>
     <div class="photography-image-container">
-        <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Photography sample" class="photography-image">
+        <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Featured gallery image: A captivating scenic shot." class="photography-image">
     </div>
 </section>
 
-<section class="welcome-section" style="display: none;">
+<section class="welcome-section" style="display: none;" aria-hidden="true">
     <div class="welcome-content">
         <h1 class="welcome-text">Welcoming to My Creative side</h1>
     </div>
 </section>
 
-<section class="featured-image-section" style="display: none;">
+<section class="featured-image-section" style="display: none;" aria-hidden="true">
     <div class="featured-image-container">
         <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Featured photography" class="featured-image">
     </div>
 </section>
 
-<section class="section gallery-page">
-    <div class="container">
-        <h2 class="section-title gradient-text" id="photography-title"></h2> <!-- Note: Duplicate ID, consider changing one -->
-        <div class="photography-intro">
-            <p>Welcome to my full photography gallery. Here you'll find a collection of my favorite shots capturing moments that tell stories and evoke emotions.</p>
-        </div>
+<main>
+    <section class="section gallery-page" aria-labelledby="gallery-content-title-main">
+        <div class="container">
+            <h2 id="gallery-content-title-main" class="section-title gradient-text">Full Photography Collection</h2>
+            <div class="photography-intro">
+                <p>Welcome to my full photography gallery. Here you'll find a collection of my favorite shots capturing moments that tell stories and evoke emotions.</p>
+            </div>
 
-        <div class="gallery-layout">
-            <div class="side-gallery left-gallery">
-                <div class="gallery-item">
-                    <img src="data/DA9425D0-9080-49C4-ADD2-859ADD69DA69_1_105_c.jpeg" alt="Photography sample 1">
+            <div class="gallery-layout" role="list" aria-label="Image gallery grid">
+                <div class="side-gallery left-gallery">
+                    <div class="gallery-item" role="listitem">
+                        <img src="data/DA9425D0-9080-49C4-ADD2-859ADD69DA69_1_105_c.jpeg" alt="Gallery image 1: Describe the image content. e.g., Close up of a flower with morning dew.">
+                    </div>
+                    <div class="gallery-item" role="listitem">
+                        <img src="data/44F0BB34-FBAD-4908-A336-C5BD1E45DD7F_4_5005_c.jpeg" alt="Gallery image 2: Describe the image content. e.g., Mountain range at sunset.">
+                    </div>
                 </div>
-                <div class="gallery-item">
-                    <img src="data/44F0BB34-FBAD-4908-A336-C5BD1E45DD7F_4_5005_c.jpeg" alt="Photography sample 3">
+                <div class="center-gallery">
+                    <div class="gallery-item featured" role="listitem">
+                        <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Featured gallery image: A detailed scenic view of a forest path.">
+                    </div>
+                </div>
+                <div class="side-gallery right-gallery">
+                    <div class="gallery-item" role="listitem">
+                        <img src="data/D0DF7EEE-094F-4F13-A5B4-F7DE520787EC_1_105_c.jpeg" alt="Gallery image 3: Describe the image content. e.g., Urban cityscape at night.">
+                    </div>
                 </div>
             </div>
-            <div class="center-gallery">
-                <div class="gallery-item featured">
-                    <img src="data/19296719-918E-4429-B335-905F383F7F35_1_105_c.jpeg" alt="Featured photography">
-                </div>
-            </div>
-            <div class="side-gallery right-gallery">
-                <div class="gallery-item">
-                    <img src="data/D0DF7EEE-094F-4F13-A5B4-F7DE520787EC_1_105_c.jpeg" alt="Photography sample 4">
-                </div>
-            </div>
-            <!-- More gallery items can be added here -->
-        </div>
 
-        <div class="section-button">
-            <a href="index.html#photography" class="btn primary-btn">Back to Home</a>
+            <div class="section-button">
+                <a href="index.html#photography" class="btn primary-btn">Back to Home</a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+</main>
 
 <footer>
     <div class="container">
         <div class="footer-content">
-            <p>© <span class="current-year">2025</span> Aryan Jain. All Rights Reserved.</p>
-            <p>Designed and built with ❤️</p>
+            <p>© <span class="current-year">2024</span> Aryan Jain. All Rights Reserved.</p>
+            <p>Designed and built with <span role="img" aria-label="love">❤️</span></p>
         </div>
     </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>
