@@ -591,6 +591,12 @@ nav.scrolled {
     color: black;
 }
 
+/* Add this new rule for light theme */
+.light-theme .tag {
+    color: #ffffff; /* White text color for tags in light theme */
+}
+
+
 /* Experience Section */
 .timeline {
     position: relative;
