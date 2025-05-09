@@ -3,7 +3,8 @@ const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 const navLinkList = document.querySelectorAll('.nav-link');
 const nav = document.querySelector('nav');
-const themeToggleElement = document.querySelector('.theme-toggle'); // Specific for theme toggle
+const themeToggleElement = document.querySelector('.theme-toggle');
+const heroTitleAnimate = document.querySelector('.hero-title-animate'); // For typewriter caret removal
 
 // Mobile Menu Toggle
 if (hamburger && navLinks) {
@@ -164,24 +165,19 @@ function setParallaxSectionsHeight() {
 // Photography/Parallax section effects function
 function handlePhotographyEffects(sectionElem, imageElem, titleElem, config) {
     if (!sectionElem || !imageElem) return;
-
     const sectionRect = sectionElem.getBoundingClientRect();
     const sectionTop = sectionRect.top;
     const windowHeight = window.innerHeight;
     let scrollProgress = 0;
-
     if (sectionTop > windowHeight) scrollProgress = 0;
     else if (sectionTop < -sectionRect.height) scrollProgress = 1;
     else scrollProgress = Math.max(0, Math.min(1, (windowHeight - sectionTop) / windowHeight));
-
     let currentConfig = { ...config.desktop };
     if (window.innerWidth <= config.mobileBreakpoint) {
         currentConfig = { ...config.desktop, ...config.mobile };
     }
-
     const imageScale = currentConfig.initialImageScale - (scrollProgress * (currentConfig.initialImageScale - currentConfig.finalImageScale));
     imageElem.style.transform = `scale(${imageScale})`;
-
     if (titleElem) {
         let titleSize;
         if (currentConfig.textZoomOut) {
@@ -213,45 +209,18 @@ function updateGallery() {
         indicator.classList.toggle('active', isActive);
         indicator.setAttribute('aria-selected', isActive.toString());
     });
-    // Update aria-live region or slide announcement if implementing
 }
-function nextSlide() {
-    if (slideCount === 0) return;
-    currentSlide = (currentSlide + 1) % slideCount;
-    updateGallery();
-}
-function prevSlide() {
-    if (slideCount === 0) return;
-    currentSlide = (currentSlide - 1 + slideCount) % slideCount;
-    updateGallery();
-}
-function startGalleryAutoplay() {
-    if (slideCount > 1) {
-        galleryInterval = setInterval(nextSlide, 5000);
-    }
-}
-function stopGalleryAutoplay() {
-    clearInterval(galleryInterval);
-}
+function nextSlide() { if (slideCount === 0) return; currentSlide = (currentSlide + 1) % slideCount; updateGallery(); }
+function prevSlide() { if (slideCount === 0) return; currentSlide = (currentSlide - 1 + slideCount) % slideCount; updateGallery(); }
+function startGalleryAutoplay() { if (slideCount > 1) galleryInterval = setInterval(nextSlide, 5000); }
+function stopGalleryAutoplay() { clearInterval(galleryInterval); }
 
 if (prevBtn && nextBtn && slideCount > 0) {
     prevBtn.addEventListener('click', () => { prevSlide(); stopGalleryAutoplay(); });
     nextBtn.addEventListener('click', () => { nextSlide(); stopGalleryAutoplay(); });
     indicators.forEach((indicator, index) => {
-        indicator.addEventListener('click', () => {
-            currentSlide = index;
-            updateGallery();
-            stopGalleryAutoplay();
-        });
-        // For keyboard accessibility of indicators
-        indicator.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                currentSlide = index;
-                updateGallery();
-                stopGalleryAutoplay();
-            }
-        });
+        indicator.addEventListener('click', () => { currentSlide = index; updateGallery(); stopGalleryAutoplay(); });
+        indicator.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); currentSlide = index; updateGallery(); stopGalleryAutoplay(); } });
     });
     startGalleryAutoplay();
     updateGallery();
@@ -259,30 +228,8 @@ if (prevBtn && nextBtn && slideCount > 0) {
 
 // Define configurations for parallax effects
 const parallaxConfig = {
-    index: {
-        mobileBreakpoint: 768,
-        desktop: {
-            textZoomOut: false,
-            initialImageScale: 1.5, finalImageScale: 1.0,
-            initialTitleSize: 4, finalTitleSize: 6,
-        },
-        mobile: {
-            initialImageScale: 1.2, finalImageScale: 1.0,
-            initialTitleSize: 2.5, finalTitleSize: 3.5,
-        }
-    },
-    gallery: {
-        mobileBreakpoint: 768,
-        desktop: {
-            textZoomOut: true,
-            initialImageScale: 1.5, finalImageScale: 1.0,
-            initialTitleSize: 5, finalTitleSize: 3,
-        },
-        mobile: {
-            initialImageScale: 1.3, finalImageScale: 1.0,
-            initialTitleSize: 3.5, finalTitleSize: 2.5,
-        }
-    }
+    index: { mobileBreakpoint: 768, desktop: { textZoomOut: false, initialImageScale: 1.5, finalImageScale: 1.0, initialTitleSize: 4, finalTitleSize: 6, }, mobile: { initialImageScale: 1.2, finalImageScale: 1.0, initialTitleSize: 2.5, finalTitleSize: 3.5, } },
+    gallery: { mobileBreakpoint: 768, desktop: { textZoomOut: true, initialImageScale: 1.5, finalImageScale: 1.0, initialTitleSize: 5, finalTitleSize: 3, }, mobile: { initialImageScale: 1.3, finalImageScale: 1.0, initialTitleSize: 3.5, finalTitleSize: 2.5, } }
 };
 
 // General Scroll Handler
@@ -293,40 +240,42 @@ function generalScrollHandler() {
         if (indexParallaxContainer) {
             const indexImage = indexParallaxContainer.querySelector('.photography-image-container .photography-image');
             const indexTitle = indexParallaxContainer.querySelector('.photography-title-container #photography-title');
-            if (indexImage && indexTitle) {
-                handlePhotographyEffects(indexParallaxContainer, indexImage, indexTitle, parallaxConfig.index);
-            }
+            if (indexImage && indexTitle) handlePhotographyEffects(indexParallaxContainer, indexImage, indexTitle, parallaxConfig.index);
         }
     }
-
     if (window.location.pathname.includes('gallery.html')) {
         const galleryParallaxSection = document.querySelector('body.page-gallery section.photography-parallax');
         if (galleryParallaxSection) {
             const galleryImage = galleryParallaxSection.querySelector('.photography-image-container .photography-image');
             const galleryTitle = galleryParallaxSection.querySelector('.photography-title-container #photography-title');
-            if (galleryImage && galleryTitle) {
-                handlePhotographyEffects(galleryParallaxSection, galleryImage, galleryTitle, parallaxConfig.gallery);
-            }
+            if (galleryImage && galleryTitle) handlePhotographyEffects(galleryParallaxSection, galleryImage, galleryTitle, parallaxConfig.gallery);
         }
     }
-
     if (typeof checkReveal === 'function') checkReveal();
     if (typeof checkStats === 'function') checkStats();
 }
 
 let scrollTimeout;
-function throttledGeneralScrollHandler() {
-    if (scrollTimeout) window.cancelAnimationFrame(scrollTimeout);
-    scrollTimeout = window.requestAnimationFrame(generalScrollHandler);
+function throttledGeneralScrollHandler() { if (scrollTimeout) window.cancelAnimationFrame(scrollTimeout); scrollTimeout = window.requestAnimationFrame(generalScrollHandler); }
+
+// Remove blinking caret after typing animation for hero title
+if (heroTitleAnimate) {
+    // The duration of the 'typing' animation is 2s (2000ms).
+    // The caret removal should happen after this + a small buffer if needed.
+    const typingDuration = 2000;
+    setTimeout(() => {
+        heroTitleAnimate.style.borderRightColor = 'transparent'; // Make caret transparent
+        // To stop the blinking animation specifically while keeping the border:
+        heroTitleAnimate.style.animation = heroTitleAnimate.style.animation.replace(/blink-caret[^,]*,?/g, '').trim();
+        // If fadeInDown is the last animation, and you only want to remove blink-caret, ensure other animations remain.
+        // A more robust way if animation order is fixed:
+        // heroTitleAnimate.style.animationPlayState = 'paused'; // This would pause all animations on it.
+        // For just removing blink-caret, targeting border-right-color is often simplest if you want it GONE.
+        // If you want the caret to be static, you remove the blink-caret animation from the list.
+    }, typingDuration + 100); // Add a small buffer (100ms)
 }
 
-window.addEventListener('load', () => {
-    setParallaxSectionsHeight();
-    generalScrollHandler();
-});
+
+window.addEventListener('load', () => { setParallaxSectionsHeight(); generalScrollHandler(); });
 window.addEventListener('scroll', throttledGeneralScrollHandler);
-window.addEventListener('resize', () => {
-    setParallaxSectionsHeight();
-    if (scrollTimeout) window.cancelAnimationFrame(scrollTimeout);
-    scrollTimeout = window.requestAnimationFrame(generalScrollHandler);
-});
+window.addEventListener('resize', () => { setParallaxSectionsHeight(); if (scrollTimeout) window.cancelAnimationFrame(scrollTimeout); scrollTimeout = window.requestAnimationFrame(generalScrollHandler); });
