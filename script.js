@@ -38,7 +38,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
         if (targetElement) {
             window.scrollTo({
-                top: targetElement.offsetTop - 80,
+                top: targetElement.offsetTop - 80, // Adjusted for fixed nav height
                 behavior: 'smooth'
             });
         }
@@ -62,10 +62,10 @@ function checkReveal() {
 }
 
 // Initial check on page load
-window.addEventListener('load', checkReveal);
+// window.addEventListener('load', checkReveal); // Will be called by generalScrollHandler
 
 // Check on scroll
-window.addEventListener('scroll', checkReveal);
+// window.addEventListener('scroll', checkReveal); // Will be called by generalScrollHandler
 
 // Project image hover effect
 const projectCards = document.querySelectorAll('.project-card');
@@ -74,11 +74,11 @@ projectCards.forEach(card => {
     const overlay = card.querySelector('.project-overlay');
 
     card.addEventListener('mouseenter', () => {
-        overlay.style.opacity = '1';
+        if (overlay) overlay.style.opacity = '1';
     });
 
     card.addEventListener('mouseleave', () => {
-        overlay.style.opacity = '0';
+        if (overlay) overlay.style.opacity = '0';
     });
 });
 
@@ -131,7 +131,7 @@ function animateCounter(element, target) {
         const progress = frame / totalFrames;
         const currentCount = Math.round(progress * target);
 
-        if (frame === totalFrames) {
+        if (frame >= totalFrames) { // Use >= to ensure target is reached
             clearInterval(counter);
             element.textContent = target;
         } else {
@@ -154,63 +154,75 @@ function checkStats() {
         const triggerBottom = window.innerHeight * 0.8;
 
         if (sectionTop < triggerBottom) {
-            // Get the target values from the HTML
-            const repoTarget = parseInt(repoCount.textContent);
-            const projectTarget = parseInt(projectCount.textContent);
-            const internshipTarget = parseInt(internshipCount.textContent);
+            // Get the target values from the HTML (ensure elements exist)
+            const repoTarget = repoCount ? parseInt(repoCount.textContent) : 0;
+            const projectTarget = projectCount ? parseInt(projectCount.textContent) : 0;
+            const internshipTarget = internshipCount ? parseInt(internshipCount.textContent) : 0;
 
-            // Reset to zero before animation
-            repoCount.textContent = '0';
-            projectCount.textContent = '0';
-            internshipCount.textContent = '0';
+            // Reset to zero before animation (if elements exist)
+            if (repoCount) repoCount.textContent = '0';
+            if (projectCount) projectCount.textContent = '0';
+            if (internshipCount) internshipCount.textContent = '0';
 
-            // Start animations
-            animateCounter(repoCount, repoTarget);
-            animateCounter(projectCount, projectTarget);
-            animateCounter(internshipCount, internshipTarget);
+            // Start animations (if elements exist)
+            if (repoCount) animateCounter(repoCount, repoTarget);
+            if (projectCount) animateCounter(projectCount, projectTarget);
+            if (internshipCount) animateCounter(internshipCount, internshipTarget);
 
             statsAnimated = true;
         }
     }
 }
 
-// Check stats on page load and scroll
-window.addEventListener('load', checkStats);
-window.addEventListener('scroll', checkStats);
+// Check stats on page load and scroll (will be called by generalScrollHandler)
+// window.addEventListener('load', checkStats);
+// window.addEventListener('scroll', checkStats);
 
-// Photography section effects
-const photographySection = document.getElementById('photography');
-const photographyImage = document.querySelector('.photography-image');
-const photographyTitle = document.getElementById('photography-title');
+// MODIFIED Photography/Parallax section effects function
+function handlePhotographyEffects(sectionElem, imageElem, titleElem, textZoomOut = false) {
+    if (!sectionElem || !imageElem) return;
 
-function handlePhotographyEffects() {
-    if (photographySection && photographyImage) {
-        const sectionTop = photographySection.getBoundingClientRect().top;
-        const sectionHeight = photographySection.offsetHeight;
-        const windowHeight = window.innerHeight;
+    const sectionTop = sectionElem.getBoundingClientRect().top;
+    const sectionHeight = sectionElem.offsetHeight;
+    const windowHeight = window.innerHeight;
+    let scrollProgress = 0;
 
-        // Calculate how far into the section we've scrolled (0 to 1)
-        let scrollProgress = 0;
+    // Determine scrollProgress based on section's visibility
+    if (sectionTop > windowHeight) {
+        scrollProgress = 0; // Section is below viewport
+    } else if (sectionTop < -sectionHeight) {
+        scrollProgress = 1; // Section is completely scrolled past
+    } else {
+        // Section is in the main interaction area
+        // Progress from 0 (section top at viewport bottom) to 1 (section top at viewport top)
+        scrollProgress = (windowHeight - sectionTop) / windowHeight;
+    }
+    scrollProgress = Math.max(0, Math.min(1, scrollProgress)); // Clamp between 0 and 1
 
-        if (sectionTop < windowHeight && sectionTop > -sectionHeight) {
-            // We're viewing the section
-            scrollProgress = Math.min(1, Math.max(0, 1 - (sectionTop / windowHeight)));
+    // Image Zoom: Start zoomed in, zoom out to normal
+    const initialImageScale = 1.5;
+    const finalImageScale = 1.0;
+    const imageScale = initialImageScale - (scrollProgress * (initialImageScale - finalImageScale));
+    imageElem.style.transform = `scale(${imageScale})`;
 
-            // Start with a zoomed in view and zoom out as we scroll
-            const scale = 1.5 - (scrollProgress * 0.5); // Scale from 1.5 to 1.0
-            photographyImage.style.transform = `scale(${scale})`;
-
-            // Increase text size as we scroll down
-            if (photographyTitle) {
-                // Base size is 4rem, increase up to 6rem based on scroll progress
-                const fontSize = 4 + (scrollProgress * 2);
-                photographyTitle.style.fontSize = `${fontSize}rem`;
-            }
+    if (titleElem) {
+        if (textZoomOut) {
+            // Title Zoom Out for gallery.html: Start larger, zoom out to normal
+            const initialTitleSize = 5; // rem
+            const finalTitleSize = 3;   // rem (adjust as needed for gallery title)
+            const titleSize = initialTitleSize - (scrollProgress * (initialTitleSize - finalTitleSize));
+            titleElem.style.fontSize = `${Math.max(finalTitleSize, titleSize)}rem`;
+        } else {
+            // Original behavior for index.html: text zooms in (increases size)
+            const initialTitleSize = 4; // rem (base size for index.html photography title)
+            const finalTitleSize = 6;   // rem
+            const titleSize = initialTitleSize + (scrollProgress * (finalTitleSize - initialTitleSize));
+            titleElem.style.fontSize = `${titleSize}rem`;
         }
     }
 }
 
-// Gallery functionality
+// Gallery functionality (slider)
 const gallerySlider = document.querySelector('.gallery-slider');
 const gallerySlides = document.querySelectorAll('.gallery-slide');
 const prevBtn = document.getElementById('prev-btn');
@@ -218,15 +230,12 @@ const nextBtn = document.getElementById('next-btn');
 const indicators = document.querySelectorAll('.gallery-indicator');
 
 let currentSlide = 0;
-const slideCount = gallerySlides.length;
+const slideCount = gallerySlides.length; // Will be 0 if no slides, guard against this
 
 function updateGallery() {
-    // Update slider position
-    if (gallerySlider) {
-        gallerySlider.style.transform = `translateX(-${currentSlide * 100}%)`;
-    }
+    if (!gallerySlider || slideCount === 0) return;
+    gallerySlider.style.transform = `translateX(-${currentSlide * 100}%)`;
 
-    // Update indicators
     indicators.forEach((indicator, index) => {
         if (index === currentSlide) {
             indicator.classList.add('active');
@@ -237,32 +246,119 @@ function updateGallery() {
 }
 
 function nextSlide() {
+    if (slideCount === 0) return;
     currentSlide = (currentSlide + 1) % slideCount;
     updateGallery();
 }
 
 function prevSlide() {
+    if (slideCount === 0) return;
     currentSlide = (currentSlide - 1 + slideCount) % slideCount;
     updateGallery();
 }
 
 // Initialize gallery
-if (prevBtn && nextBtn) {
+if (prevBtn && nextBtn && slideCount > 0) {
     prevBtn.addEventListener('click', prevSlide);
     nextBtn.addEventListener('click', nextSlide);
 
-    // Add indicator click events
     indicators.forEach((indicator, index) => {
         indicator.addEventListener('click', () => {
             currentSlide = index;
             updateGallery();
         });
     });
-
-    // Auto-advance gallery every 5 seconds
-    setInterval(nextSlide, 5000);
+    if (slideCount > 1) { // Only auto-advance if there's more than one slide
+        setInterval(nextSlide, 5000);
+    }
+    updateGallery(); // Initial call to set first slide and indicator
 }
 
-// Check photography effects on scroll
-window.addEventListener('load', handlePhotographyEffects);
-window.addEventListener('scroll', handlePhotographyEffects);
+
+// NEW General Scroll Handler
+function generalScrollHandler() {
+    // Effects for index.html's #photography section (main parallax part)
+    const indexPhotoSection = document.getElementById('photography');
+    if (indexPhotoSection) {
+        const indexParallaxContainer = indexPhotoSection.querySelector('.photography-parallax');
+        if (indexParallaxContainer) {
+            const indexImage = indexParallaxContainer.querySelector('.photography-image-container .photography-image');
+            // In index.html, the title ID is photography-title
+            const indexTitle = indexParallaxContainer.querySelector('.photography-title-container #photography-title');
+            if (indexImage && indexTitle) {
+                handlePhotographyEffects(indexParallaxContainer, indexImage, indexTitle, false); // false for textZoomOut
+            }
+        }
+    }
+
+    // Effects for gallery.html
+    if (window.location.pathname.includes('gallery.html')) {
+        // Parallax effect for .photography-parallax section in gallery.html
+        const galleryParallaxSection = document.querySelector('section.photography-parallax'); // More specific selector
+        if (galleryParallaxSection) {
+            const galleryImage = galleryParallaxSection.querySelector('.photography-image-container .photography-image');
+            // In gallery.html, the title ID within this section is also photography-title
+            const galleryTitle = galleryParallaxSection.querySelector('.photography-title-container #photography-title');
+            if (galleryImage && galleryTitle) {
+                handlePhotographyEffects(galleryParallaxSection, galleryImage, galleryTitle, true); // true for textZoomOut
+            }
+        }
+
+        // Animations for welcome-section and featured-image-section (from original handleGalleryAnimations)
+        // These sections are currently display:none in gallery.html; this code will run if they become visible.
+        if (!document.body.classList.contains('light-theme')) { // Only in dark mode
+            const welcomeSection = document.querySelector('.welcome-section');
+            const welcomeText = document.querySelector('.welcome-text');
+            const featuredSection = document.querySelector('.featured-image-section');
+            const featuredImage = document.querySelector('.featured-image');
+
+            if (welcomeSection && welcomeText) {
+                const welcomeSectionTop = welcomeSection.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (welcomeSectionTop < windowHeight && welcomeSectionTop > -welcomeSection.offsetHeight) {
+                    const scrollProgressWelcome = Math.min(1, Math.max(0, 1 - (welcomeSectionTop / windowHeight)));
+                    if (scrollProgressWelcome > 0.1) {
+                        const scale = 1 - (scrollProgressWelcome * 0.3);
+                        const opacity = 1 - (scrollProgressWelcome * 0.3);
+                        welcomeText.style.transform = `scale(${scale})`;
+                        welcomeText.style.opacity = opacity;
+                    } else {
+                        welcomeText.style.transform = 'scale(1)';
+                        welcomeText.style.opacity = '1';
+                    }
+                }
+            }
+            if (featuredSection && featuredImage) {
+                const featuredSectionTop = featuredSection.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (featuredSectionTop < windowHeight && featuredSectionTop > -featuredSection.offsetHeight) {
+                    const scrollProgressFeatured = Math.min(1, Math.max(0, 1 - (featuredSectionTop / windowHeight)));
+                    if (scrollProgressFeatured > 0.1) {
+                        const scale = 1 - (scrollProgressFeatured * 0.2);
+                        featuredImage.style.transform = `scale(${scale})`;
+                    } else {
+                        featuredImage.style.transform = 'scale(1)';
+                    }
+                }
+            }
+        }
+    }
+
+    // Call other scroll-dependent functions
+    if (typeof checkReveal === 'function') checkReveal();
+    if (typeof checkStats === 'function') checkStats();
+}
+
+// REMOVE OR COMMENT OUT THE OLD SPECIFIC EVENT LISTENERS from your original script:
+// window.addEventListener('load', handlePhotographyEffects); // OLD
+// window.addEventListener('scroll', handlePhotographyEffects); // OLD
+// window.addEventListener('load', handleGalleryAnimations); // OLD
+// window.addEventListener('scroll', handleGalleryAnimations); // OLD
+
+// ADD THE NEW GENERAL HANDLER
+window.addEventListener('load', generalScrollHandler);
+window.addEventListener('scroll', generalScrollHandler);
+
+// The original handleGalleryAnimations function is now effectively replaced
+// by the gallery-specific parts within generalScrollHandler and the modified handlePhotographyEffects.
+// You can remove the old handleGalleryAnimations function definition if it's no longer needed elsewhere.

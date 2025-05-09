@@ -7,7 +7,7 @@
     --darker-bg: #0a0a0a;
     --light-text: #8c8989;
     --gray-text: #706f6f;
-    --gradient-1: linear-gradient(135deg, #ffffff, #000);
+    --gradient-1: linear-gradient(135deg, #ffffff, #e0e0e0);
     --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     --transition: all 0.3s ease;
     --bg-translucent: rgba(255, 255, 255, 0.05);
@@ -398,7 +398,7 @@ nav.scrolled {
     transform: translateY(-10px);
     background: var(--gradient-1);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    
+
 }
 
 .light-theme .stat-box:hover {
@@ -457,7 +457,7 @@ nav.scrolled {
 }
 
 .skill-item {
-    background-color: #1e1c1a; /* Lighter shade of black for dark mode */
+    background-color: #252220; /* Lighter shade of black for dark mode, increased contrast from wallpaper */
     background-size: 300% 300%;
     padding: 15px;
     border-radius: 8px;
@@ -489,7 +489,7 @@ nav.scrolled {
 }
 
 .light-theme .skill-item {
-    background-color: #e8e8e8; /* Slightly darker shade of white for light mode */
+    background-color: #ececec; /* Lighter shade of a darker white than the wallpaper for light mode */
 }
 
 .light-theme .skill-name {
@@ -595,7 +595,7 @@ nav.scrolled {
     border-radius: 50px;
     font-size: 0.8rem;
     font-weight: 500;
-    color: white;
+    color: black;
 }
 
 /* Experience Section */
@@ -794,6 +794,18 @@ nav.scrolled {
     text-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
     margin-bottom: 0;
     transition: font-size 0.3s ease;
+}
+
+#photography-title {
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: black;
+    animation: none;
+    background: none;
+}
+
+.light-theme #photography-title {
+    color: #f5f5dc; /* Cream white */
 }
 
 .light-theme .photography-title-container .section-title {
@@ -1006,6 +1018,113 @@ footer {
     color: var(--gray-text);
 }
 
+/* Full Gallery Page */
+.gallery-page {
+    padding-top: 50px; /* Reduced padding to account for welcome section */
+}
+
+/* Welcome Section */
+.welcome-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--darker-bg);
+}
+
+.welcome-content {
+    text-align: center;
+    z-index: 2;
+    transition: transform 0.5s ease;
+}
+
+.welcome-text {
+    font-size: 4rem;
+    color: var(--light-text);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    transform-origin: center;
+}
+
+/* Featured Image Section */
+.featured-image-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--darker-bg);
+}
+
+.featured-image-container {
+    width: 80%;
+    height: 80%;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.featured-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    transform-origin: center;
+}
+
+/* Gallery Layout */
+.gallery-layout {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.side-gallery {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 250px;
+}
+
+.center-gallery {
+    flex: 2;
+    min-width: 300px;
+}
+
+.gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    height: 300px;
+}
+
+.gallery-item.featured {
+    height: 500px;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Dark Mode Specific Animations */
+/* Animations now handled directly in JavaScript for more precise control */
+
 /* Responsive Design */
 @media screen and (max-width: 992px) {
     .about-content {
@@ -1130,4 +1249,27 @@ footer {
     .photography-title-container .section-title {
         font-size: 2.5rem;
     }
+}
+
+
+
+/* Override header styles specifically for the gallery page */
+.page-gallery header {
+    background-image: none !important; /* Remove the black.png/white.png */
+    background-color: transparent;    /* Make header background transparent */
+    height: auto;                     /* Adjust height to fit content (the nav bar) */
+    position: relative;               /* Ensure nav positioning context if needed, though nav is fixed */
+}
+
+/*
+   The navigation bar (nav) is already position:fixed, so it will float
+   at the top. The section.photography-parallax is 100vh and will appear
+   directly underneath the space taken by the nav, acting as the main hero visual.
+   The JavaScript from the previous step will handle its image and title animations.
+*/
+
+/* Optional: If the header::before pseudo-element was creating an unwanted overlay
+   on the gallery page header, you can also disable it: */
+.page-gallery header::before {
+    display: none;
 }
